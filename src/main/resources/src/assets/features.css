@@ -1,3 +1,44 @@
+/* A quiet entry to the WebAssembly experiment, outside the main product pitch. */
+.wasm-teaser {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--wa-color-neutral-border-quiet);
+    border-radius: var(--wa-border-radius-large, 0.75rem);
+    background: color-mix(in srgb, var(--wa-color-brand-normal, #ce4c87) 4%, transparent);
+}
+
+.wasm-teaser-copy { min-width: 0; }
+.wasm-teaser-copy h2 { margin-block: 0.35rem; }
+.wasm-teaser-copy p { margin: 0; color: var(--wa-color-text-quiet); }
+.wasm-eyebrow { letter-spacing: 0.12em; font-size: 0.65rem; color: var(--wa-color-text-quiet); }
+.wasm-teaser-link { flex-shrink: 0; }
+.wasm-teaser-link::part(base) { font-weight: 500; }
+.wasm-teaser-link:focus-within { outline: 2px solid var(--wa-color-brand-normal, #ce4c87); outline-offset: 4px; border-radius: 0.25rem; }
+
+.wasm-lab-page { padding-block-start: 1rem !important; }
+.wasm-lab-page > .wa-stack { max-width: 52rem; }
+.wasm-lab-page h1 { max-width: 18ch; margin-block: 0.5rem; }
+.wasm-lab-page p { line-height: 1.7; }
+.wasm-back-link { align-self: flex-start; margin-inline-start: -0.75rem; }
+.wasm-note-date { color: var(--wa-color-text-quiet); }
+.wasm-introduction { border-inline-start: 2px solid var(--wa-color-brand-normal, #ce4c87); padding-inline-start: 1.25rem; }
+.wasm-introduction p { margin: 0; }
+.wasm-status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-block: 0.75rem; }
+.wasm-status-item { border-block-start: 1px solid var(--wa-color-neutral-border-quiet); padding-block-start: 1rem; }
+.wasm-status-item h2 { margin-block: 0.6rem; }
+.wasm-status-item p { color: var(--wa-color-text-quiet); margin: 0; }
+.wasm-boundary { color: var(--wa-color-text-quiet); }
+.wasm-toolchain { font-family: var(--wa-font-mono, monospace); font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+    .wasm-teaser { align-items: flex-start; flex-direction: column; gap: 0.5rem; padding: 1.25rem; }
+    .wasm-teaser-link { margin-inline-start: -0.75rem; }
+    .wasm-status-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+
 /* #region feature cards */
 wa-card {
     min-width: 0;

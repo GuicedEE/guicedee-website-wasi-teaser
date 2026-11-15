@@ -45,6 +45,7 @@ javadoc.zip
 
 # ===== Node / Angular =====
 node_modules/
+/preview-wasi.pom.xml
 .angular/
 .nx/
 src/main/resources/src/assets/webawesome

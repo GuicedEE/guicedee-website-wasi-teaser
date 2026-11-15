@@ -112,6 +112,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         layout.add(buildIntelliJPluginSection());
         layout.add(buildAiSkillsSection());
         layout.add(buildThreeLinesPitch());
+        layout.add(buildWebAssemblyTeaser());
         layout.add(buildFoundationSection());
         layout.add(buildModularBuildSection());
         layout.add(buildPluginSection());
@@ -252,6 +253,25 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         hero.add(ctas);
 
         return hero;
+    }
+
+    private DivSimple<?> buildWebAssemblyTeaser()
+    {
+        var teaser = new DivSimple<>();
+        teaser.setID("webassembly-lab");
+        teaser.addClass("wasm-teaser");
+        var copy = new DivSimple<>();
+        copy.addClass("wasm-teaser-copy");
+        copy.add(captionText("IN THE LAB").addClass("wasm-eyebrow"));
+        copy.add(headingText("h2", "m", "GuicedEE × WebAssembly"));
+        copy.add(bodyText("Exploring what it takes to bring GuicedEE to a WASI runtime.", "s"));
+        teaser.add(copy);
+        var link = new WaButton<>("Explore the experiment →", Variant.Neutral);
+        link.setAppearance(Appearance.Plain);
+        link.setAsLink("/labs/webassembly", "_self", null);
+        link.addClass("wasm-teaser-link");
+        teaser.add(link);
+        return teaser;
     }
 
     private WaStack<?> buildAiSkillsSection()
