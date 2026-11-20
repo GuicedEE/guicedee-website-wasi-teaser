@@ -15,10 +15,10 @@ six SPA routes return the matching index. Release notes, current catalog version
 and application examples target 2.5.0. The separate backend was not redeployed.
 Evidence: `target/release-2.5.0-website-public-verification.json` in DevSuite.
 
-## GuicedEE 2.4.2 website content
+## GuicedEE 2.6.0 website content
 
 The version badge, module and service catalogs, dependency examples, and Maven/Gradle application downloads target
-GuicedEE 2.4.2. The release page covers the refreshed reactive runtime, official Swagger Core 3 integration (including
+GuicedEE 2.6.0.. The release page covers the refreshed reactive runtime, official Swagger Core 3 integration (including
 its pinned upstream snapshot), and Maven 4 model 4.1.0. Historical release notes and deployment records remain dated
 to the versions they describe. Regenerate the Angular site from its Java sources using the commands below before deployment.
 
