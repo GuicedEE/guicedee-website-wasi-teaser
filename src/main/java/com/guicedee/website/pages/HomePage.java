@@ -264,7 +264,7 @@ public class HomePage extends WebsitePage<HomePage> implements INgComponent<Home
         copy.addClass("wasm-teaser-copy");
         copy.add(captionText("IN THE LAB").addClass("wasm-eyebrow"));
         copy.add(headingText("h2", "m", "GuicedEE × WebAssembly"));
-        copy.add(bodyText("Exploring what it takes to bring GuicedEE to a WASI runtime.", "s"));
+        copy.add(bodyText("Can Java application logic run portably on standalone WASI hosts at the server and edge? We’re testing it one piece at a time.", "s"));
         teaser.add(copy);
         var link = new WaButton<>("Explore the experiment →", Variant.Neutral);
         link.setAppearance(Appearance.Plain);

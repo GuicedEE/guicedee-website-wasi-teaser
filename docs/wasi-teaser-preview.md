@@ -9,15 +9,18 @@ contains unrelated pending changes; none of those changes are included here. The
 - A plain **Explore the experiment →** link opens `/labs/webassembly`.
 - The page presents the question, three short status columns, and closed-by-default technical notes.
 - No hero replacement, announcement banner, popup, animation or new main-navigation item.
-- The text clearly says that Java probes run, Guice still fails compilation, and full GuicedEE/WASI HTTP remains unproven.
+- Standalone WASI is the target for portable Java on server and edge hosts. Java runtime and Guice checks passed in
+  isolated probes, while a separate component exercised outbound WASI HTTP. Full startup and inbound HTTP remain
+  unproven; this is not a supported deployment target or a browser demo.
+- Next: test an injected typed REST client and Jackson 3 DTOs, then real JWebMP rendering in the same workflow.
 - The experiment repository stays private. The public copy has no link to it and needs no private API or repository access.
 
 The content is generated from `HomePage.java` and `WebAssemblyPage.java`; styling is scoped to `.wasm-*` in `features.css`.
 The new page is a lazy Angular route.
 
-## Verification
+## Original preview verification (15 November)
 
-Java compilation and the generated Angular production build completed. Browser checks passed for:
+These results apply to the original preview, not the refreshed copy. Java compilation and the generated Angular production build completed. Browser checks passed for:
 
 - Desktop dark/light layouts and 390-pixel mobile layouts without internal horizontal overflow.
 - Homepage link, direct-route refresh and keyboard activation with Enter.
