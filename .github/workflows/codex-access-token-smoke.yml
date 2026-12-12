@@ -2,13 +2,17 @@ name: Codex Access Token Smoke Test
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/codex-access-token-smoke.yml'
 
 permissions: {}
 
 jobs:
   smoke:
     if: ${{ github.ref == 'refs/heads/main' && github.event.repository.private }}
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
@@ -20,8 +24,7 @@ jobs:
           root="$(mktemp -d "${RUNNER_TEMP}/codex-smoke.XXXXXXXX")"
           echo "SMOKE_ROOT=$root" >> "$GITHUB_ENV"
           mkdir -p "$root/home" "$root/bin" "$root/work"
-          curl -fsSL https://chatgpt.com/codex/install.sh -o "$root/install.sh"
-          CODEX_HOME="$root/home" CODEX_INSTALL_DIR="$root/bin" CODEX_NON_INTERACTIVE=1 sh "$root/install.sh"
+          npm install --global --prefix "$root" @openai/codex
           "$root/bin/codex" --version
 
       - name: Verify organization secret and Codex inference
