@@ -1,0 +1,60 @@
+name: Codex Access Token Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  smoke:
+    if: ${{ github.ref == 'refs/heads/main' && github.event.repository.private }}
+    runs-on: [self-hosted, Linux]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install isolated Codex CLI
+        run: |
+          set -euo pipefail
+          root="$(mktemp -d "${RUNNER_TEMP}/codex-smoke.XXXXXXXX")"
+          echo "SMOKE_ROOT=$root" >> "$GITHUB_ENV"
+          mkdir -p "$root/home" "$root/bin" "$root/work"
+          curl -fsSL https://chatgpt.com/codex/install.sh -o "$root/install.sh"
+          CODEX_HOME="$root/home" CODEX_INSTALL_DIR="$root/bin" CODEX_NON_INTERACTIVE=1 sh "$root/install.sh"
+          "$root/bin/codex" --version
+
+      - name: Verify organization secret and Codex inference
+        env:
+          CODEX_ACCESS_TOKEN: ${{ secrets.CODEX_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${CODEX_ACCESS_TOKEN:-}" ]]; then
+            echo "::error::CODEX_ACCESS_TOKEN is missing or not available to this repository."
+            exit 1
+          fi
+          unset CODEX_API_KEY OPENAI_API_KEY OPENAI_FEDERATION_RULE_ID OPENAI_IDENTITY_TOKEN_FILE
+          export CODEX_HOME="$SMOKE_ROOT/home"
+          cd "$SMOKE_ROOT/work"
+          if ! "$SMOKE_ROOT/bin/codex" exec --skip-git-repo-check --sandbox read-only --output-last-message "$SMOKE_ROOT/result.txt" 'Respond with exactly CODEX_AUTH_OK. Do not use tools or read files.' >"$SMOKE_ROOT/stdout" 2>"$SMOKE_ROOT/stderr"; then
+            if grep -Eqi '401|unauthorized|invalid.token|expired.token|authentication' "$SMOKE_ROOT/stderr" "$SMOKE_ROOT/stdout"; then
+              echo "::error::Codex reported a possible authentication failure."
+            elif grep -Eqi '429|rate.limit|quota' "$SMOKE_ROOT/stderr" "$SMOKE_ROOT/stdout"; then
+              echo "::error::Codex reported a possible usage or rate limit."
+            else
+              echo "::error::Codex execution failed; raw diagnostics suppressed to protect credentials."
+            fi
+            exit 1
+          fi
+          if [[ "$(cat "$SMOKE_ROOT/result.txt")" != CODEX_AUTH_OK ]]; then
+            echo "::error::Codex did not return the expected smoke-test marker."
+            exit 1
+          fi
+          echo "CODEX_AUTH_OK: authenticated inference succeeded."
+
+      - name: Remove temporary Codex state
+        if: ${{ always() }}
+        run: |
+          if [[ -n "${SMOKE_ROOT:-}" && "$SMOKE_ROOT" == "$RUNNER_TEMP"/codex-smoke.* ]]; then
+            rm -rf -- "$SMOKE_ROOT"
+          fi
